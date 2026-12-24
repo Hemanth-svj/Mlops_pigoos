@@ -1,0 +1,281 @@
+{
+  "registry_version": "1.0.0",
+  "project": "PigFarm AI MLOps",
+  "updated_at_utc": "2026-12-24T14:37:10.440561+00:00",
+  "models": {
+    "hotpig_heat_stress": {
+      "model_key": "hotpig_heat_stress",
+      "model_name": "HotPig Heat-Stress Behavioural Shift Classifier",
+      "version": "hotpig-xgb-v1",
+      "algorithm": "XGBClassifier",
+      "dataset_source": "INRAE HotPig Zenodo 17090997 (CC-BY-4.0)",
+      "trained_at_utc": "2026-12-24T14:26:59.924863+00:00",
+      "artifact_path": "ai_engine/artifacts/hotpig_heatstress_xgb.joblib",
+      "artifact_size_bytes": 358450,
+      "sha256": "1eb9844bee917373652ff2fc26adc850b7c3fe4a5097fe4a8f266eaa8e595e7c",
+      "metrics": {
+        "accuracy": 0.7984,
+        "precision": 0.8493,
+        "recall": 0.7254,
+        "f1_score": 0.7825,
+        "roc_auc": 0.8551,
+        "confusion_matrix": [
+          [
+            1171,
+            173
+          ],
+          [
+            369,
+            975
+          ]
+        ]
+      },
+      "parameters": {
+        "seed": 42,
+        "n_estimators": 220,
+        "max_depth": 4,
+        "learning_rate": 0.06,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "eval_metric": "logloss",
+        "early_stopping_rounds": 20,
+        "split_strategy": "pig_grouped_P1-16_P17-20_P21-24"
+      },
+      "dependency_versions": {
+        "python": "3.12.10",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.6.1",
+        "xgboost": "2.1.4",
+        "joblib": "1.6.0"
+      },
+      "mlflow_run_id": "fc947a46761f4f1886930de0a0b5a9de",
+      "dataset_manifest_ref": "datasets/reports/phase2_dataset_manifest.json",
+      "status": "trained",
+      "registered_at_utc": "2026-12-24T14:27:09.437024+00:00"
+    },
+    "pig_detector_xgb": {
+      "model_key": "pig_detector_xgb",
+      "model_name": "UFMG Pig Object Detector",
+      "version": "pig-det-xgb-v1",
+      "algorithm": "XGBClassifier (OpenCV Proposals + Hard-Negative Mining)",
+      "dataset_source": "UFMG Zenodo 24226319 (CC-BY-4.0)",
+      "trained_at_utc": "2026-12-24T14:32:17.330988+00:00",
+      "artifact_path": "computer_vision/weights/pig_detector_xgb.joblib",
+      "artifact_size_bytes": 552075,
+      "sha256": "2a446dc0ec8f0a42006349ceb74c5c7c3019feb491ed2d2374b11c3c555c4c5d",
+      "metrics": {
+        "test_iou_050": {
+          "frames_evaluated": 144,
+          "total_gt_pigs": 1557,
+          "tp": 830,
+          "fp": 551,
+          "fn": 727,
+          "precision": 0.601,
+          "recall": 0.5331,
+          "f1": 0.565,
+          "mAP_50": 0.4116,
+          "count_mae": 1.736
+        },
+        "test_iou_040": {
+          "frames_evaluated": 144,
+          "total_gt_pigs": 1557,
+          "tp": 1019,
+          "fp": 362,
+          "fn": 538,
+          "precision": 0.7379,
+          "recall": 0.6545,
+          "f1": 0.6937,
+          "mAP_50": 0.598,
+          "count_mae": 1.736
+        }
+      },
+      "parameters": {
+        "seed": 42,
+        "algorithm": "OpenCV proposals + Hard-Negative-Mined XGBClassifier",
+        "selected_conf_thresh": null,
+        "nms_iou": null,
+        "split_strategy": "session_grouped_v12_v14_train_v16_v152_val_v15_v17_test",
+        "recommended_conf_threshold": 0.88,
+        "recommended_nms_iou": 0.32
+      },
+      "dependency_versions": {
+        "python": "3.12.10",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.6.1",
+        "xgboost": "2.1.4",
+        "joblib": "1.6.0"
+      },
+      "mlflow_run_id": "6c1a0c1d859e48a79ed6ed18221e7051",
+      "dataset_manifest_ref": "datasets/reports/phase2_dataset_manifest.json",
+      "status": "trained",
+      "registered_at_utc": "2026-12-24T14:32:17.663552+00:00"
+    },
+    "pig_behavior_xgb": {
+      "model_key": "pig_behavior_xgb",
+      "model_name": "UFMG 7-Class Pig Behaviour Recognizer",
+      "version": "pig-beh-xgb-v1",
+      "algorithm": "XGBClassifier (Temporal + Spatial)",
+      "dataset_source": "UFMG Zenodo 24226319 (CC-BY-4.0)",
+      "trained_at_utc": "2026-12-24T14:36:28.739555+00:00",
+      "artifact_path": "computer_vision/weights/pig_behavior_xgb.joblib",
+      "artifact_size_bytes": 2498582,
+      "sha256": "f1f3e982c099ae027a32672df3662febeea0f3869f3189a9dc168f81c9305932",
+      "metrics": {
+        "accuracy": 0.5232,
+        "macro_precision": 0.4521,
+        "macro_recall": 0.4782,
+        "macro_f1": 0.4363,
+        "weighted_f1": 0.5175,
+        "per_class_f1": {
+          "walking": 0.5467,
+          "running": 0.4395,
+          "eating": 0.9027,
+          "drinking": 0.2935,
+          "lying awake": 0.2952,
+          "sleeping": 0.1075,
+          "exploring": 0.4689
+        },
+        "per_class_support": {
+          "walking": 1530,
+          "running": 765,
+          "eating": 1560,
+          "drinking": 375,
+          "lying awake": 1770,
+          "sleeping": 60,
+          "exploring": 1725
+        },
+        "confusion_matrix": [
+          [
+            823,
+            185,
+            9,
+            130,
+            74,
+            9,
+            300
+          ],
+          [
+            257,
+            334,
+            32,
+            29,
+            28,
+            7,
+            78
+          ],
+          [
+            31,
+            22,
+            1442,
+            0,
+            4,
+            0,
+            61
+          ],
+          [
+            24,
+            9,
+            0,
+            210,
+            10,
+            1,
+            121
+          ],
+          [
+            162,
+            85,
+            30,
+            434,
+            350,
+            56,
+            653
+          ],
+          [
+            10,
+            0,
+            0,
+            20,
+            6,
+            10,
+            14
+          ],
+          [
+            174,
+            120,
+            122,
+            233,
+            129,
+            43,
+            904
+          ]
+        ],
+        "samples": 7785
+      },
+      "parameters": {
+        "seed": 42,
+        "n_estimators": 220,
+        "max_depth": 6,
+        "learning_rate": 0.07,
+        "objective": "multi:softprob",
+        "num_class": 7,
+        "split_strategy": "session_grouped_v12_v14_train_v16_v152_val_v15_v17_test"
+      },
+      "dependency_versions": {
+        "python": "3.12.10",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.6.1",
+        "xgboost": "2.1.4",
+        "joblib": "1.6.0"
+      },
+      "mlflow_run_id": "d504ddc9766d45aa8eb481bf9cfc894f",
+      "dataset_manifest_ref": "datasets/reports/phase2_dataset_manifest.json",
+      "status": "trained",
+      "registered_at_utc": "2026-12-24T14:36:28.991529+00:00"
+    }
+  },
+  "gated_models": {
+    "breeding_success_xgb": {
+      "model_key": "breeding_success_xgb",
+      "model_name": "Breeding / Conception Success Classifier",
+      "algorithm": "XGBClassifier",
+      "status": "model_unavailable",
+      "required_threshold": ">= 200 labeled breeding cycles",
+      "current_count": 0,
+      "reason": "Insufficient genuine SK Swine Farm breeding outcome records; zero synthetic records fabricated.",
+      "recorded_at_utc": "2026-12-24T14:36:29.012564+00:00"
+    },
+    "litter_size_xgb": {
+      "model_key": "litter_size_xgb",
+      "model_name": "Litter Size Regressor",
+      "algorithm": "XGBRegressor",
+      "status": "model_unavailable",
+      "required_threshold": ">= 150 completed farrowing records",
+      "current_count": 0,
+      "reason": "Insufficient genuine SK Swine Farm farrowing records; zero synthetic records fabricated.",
+      "recorded_at_utc": "2026-12-24T14:36:29.040856+00:00"
+    },
+    "farrowing_date_xgb": {
+      "model_key": "farrowing_date_xgb",
+      "model_name": "Farrowing Date Gestation Residual Regressor",
+      "algorithm": "XGBRegressor + 114d Biological Baseline",
+      "status": "model_unavailable",
+      "required_threshold": ">= 100 paired mating-farrowing cycles",
+      "current_count": 0,
+      "reason": "ML residual regressor gated; biological 114-day baseline remains active.",
+      "recorded_at_utc": "2026-12-24T14:36:29.064460+00:00"
+    },
+    "sequential_breeding_lstm": {
+      "model_key": "sequential_breeding_lstm",
+      "model_name": "Sequential Breeding LSTM",
+      "algorithm": "LSTM",
+      "status": "model_unavailable",
+      "required_threshold": ">= 500 sequential cycles (>= 80 sows with >= 3 parities)",
+      "current_count": 0,
+      "reason": "Insufficient genuine multi-parity sow sequence history; LSTM honestly deferred.",
+      "recorded_at_utc": "2026-12-24T14:36:29.078451+00:00"
+    }
+  }
+}

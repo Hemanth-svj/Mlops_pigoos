@@ -1,0 +1,196 @@
+{
+  "dependencies": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.6.1",
+    "xgboost": "2.1.4",
+    "joblib": "1.6.0"
+  },
+  "runs": {
+    "hotpig_heat_stress": {
+      "mlflow_run_id": "fc947a46761f4f1886930de0a0b5a9de",
+      "experiment": "pigfarm-hotpig-heat-stress",
+      "version": "hotpig-xgb-v1",
+      "test_metrics": {
+        "accuracy": 0.7984,
+        "precision": 0.8493,
+        "recall": 0.7254,
+        "f1_score": 0.7825,
+        "roc_auc": 0.8551,
+        "confusion_matrix": [
+          [
+            1171,
+            173
+          ],
+          [
+            369,
+            975
+          ]
+        ]
+      }
+    },
+    "pig_detector_xgb": {
+      "mlflow_run_id": "6c1a0c1d859e48a79ed6ed18221e7051",
+      "experiment": "pigfarm-cv-pig-detector",
+      "version": "pig-det-xgb-v1",
+      "test_metrics_iou50": {},
+      "test_metrics_iou40": {}
+    },
+    "pig_behavior_xgb": {
+      "mlflow_run_id": "d504ddc9766d45aa8eb481bf9cfc894f",
+      "experiment": "pigfarm-cv-pig-behavior",
+      "version": "pig-beh-xgb-v1",
+      "test_metrics": {
+        "accuracy": 0.5232,
+        "macro_precision": 0.4521,
+        "macro_recall": 0.4782,
+        "macro_f1": 0.4363,
+        "weighted_f1": 0.5175,
+        "per_class_f1": {
+          "walking": 0.5467,
+          "running": 0.4395,
+          "eating": 0.9027,
+          "drinking": 0.2935,
+          "lying awake": 0.2952,
+          "sleeping": 0.1075,
+          "exploring": 0.4689
+        },
+        "per_class_support": {
+          "walking": 1530,
+          "running": 765,
+          "eating": 1560,
+          "drinking": 375,
+          "lying awake": 1770,
+          "sleeping": 60,
+          "exploring": 1725
+        },
+        "confusion_matrix": [
+          [
+            823,
+            185,
+            9,
+            130,
+            74,
+            9,
+            300
+          ],
+          [
+            257,
+            334,
+            32,
+            29,
+            28,
+            7,
+            78
+          ],
+          [
+            31,
+            22,
+            1442,
+            0,
+            4,
+            0,
+            61
+          ],
+          [
+            24,
+            9,
+            0,
+            210,
+            10,
+            1,
+            121
+          ],
+          [
+            162,
+            85,
+            30,
+            434,
+            350,
+            56,
+            653
+          ],
+          [
+            10,
+            0,
+            0,
+            20,
+            6,
+            10,
+            14
+          ],
+          [
+            174,
+            120,
+            122,
+            233,
+            129,
+            43,
+            904
+          ]
+        ],
+        "samples": 7785
+      }
+    }
+  },
+  "gated_farm_audit": {
+    "registered_pigs": 0,
+    "configured_breeds": 0,
+    "total_breeding_records": 0,
+    "total_farrowing_records": 0,
+    "conception_labeled_records": 0,
+    "conception_class_balance": {},
+    "litter_size_labeled_records": 0,
+    "paired_gestation_records": 0,
+    "sows_with_2plus_cycles": 0,
+    "sows_with_3plus_cycles": 0,
+    "missing_feature_pct": {
+      "cycle_number": 100.0,
+      "sow_age_days": 100.0,
+      "sow_weight_kg": 100.0,
+      "boar_age_days": 100.0,
+      "sow_prior_cycles": 100.0,
+      "sow_prior_conception_rate": 100.0,
+      "boar_prior_cycles": 100.0,
+      "boar_prior_conception_rate": 100.0,
+      "days_since_last_farrowing": 100.0,
+      "mating_month": 100.0,
+      "breed_avg_gestation_days": 100.0
+    },
+    "thresholds": {
+      "breeding_success_min": 200,
+      "litter_size_min": 150,
+      "farrowing_date_min": 100,
+      "lstm_sequence_min": 500,
+      "lstm_min_sows_3plus_cycles": 80
+    },
+    "limitations": [
+      "No unrestricted public commercial sow conception/farrowing tabular dataset exists locally.",
+      "Farm DB has 0 labeled breeding cycles (min 200 required), 0 litter records (min 150), and 0 sows with >=3 sequential cycles (min 80 sows / 500 sequences for LSTM)."
+    ]
+  },
+  "checksum_verification": [
+    {
+      "model_key": "hotpig_heat_stress",
+      "version": "hotpig-xgb-v1",
+      "artifact_path": "C:\\Users\\Hemanth N\\OneDrive\\Desktop\\MLOPs_pigoo\\Mlops_pigoos\\ai_engine\\artifacts\\hotpig_heatstress_xgb.joblib",
+      "sha256": "1eb9844bee917373652ff2fc26adc850b7c3fe4a5097fe4a8f266eaa8e595e7c",
+      "verified": true
+    },
+    {
+      "model_key": "pig_behavior_xgb",
+      "version": "pig-beh-xgb-v1",
+      "artifact_path": "C:\\Users\\Hemanth N\\OneDrive\\Desktop\\MLOPs_pigoo\\Mlops_pigoos\\computer_vision\\weights\\pig_behavior_xgb.joblib",
+      "sha256": "f1f3e982c099ae027a32672df3662febeea0f3869f3189a9dc168f81c9305932",
+      "verified": true
+    },
+    {
+      "model_key": "pig_detector_xgb",
+      "version": "pig-det-xgb-v1",
+      "artifact_path": "C:\\Users\\Hemanth N\\OneDrive\\Desktop\\MLOPs_pigoo\\Mlops_pigoos\\computer_vision\\weights\\pig_detector_xgb.joblib",
+      "sha256": "2a446dc0ec8f0a42006349ceb74c5c7c3019feb491ed2d2374b11c3c555c4c5d",
+      "verified": true
+    }
+  ]
+}

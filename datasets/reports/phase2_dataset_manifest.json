@@ -1,0 +1,133 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at_utc": "2026-12-24T14:18:30.394894+00:00",
+  "verified_zenodo_records": {
+    "17090997": {
+      "label": "INRAE HotPig Behavioural Dataset under Heat Stress",
+      "title": "HotPig: a behavioural dataset of pigs under heat stress",
+      "doi": "10.5281/zenodo.17090997",
+      "license": "cc-by-4.0",
+      "official_url": "https://zenodo.org/records/17090997",
+      "api_url": "https://zenodo.org/api/records/17090997",
+      "publication_date": "2025-09-10"
+    },
+    "24226319": {
+      "label": "UFMG Pig Behavior, Detection, Skeleton & Tracking Dataset",
+      "title": "Supplementary Video Clips and Skeleton Annotations for Independent-Group Evaluation of Pig Behavior Recognition Models",
+      "doi": "10.5281/zenodo.24226319",
+      "license": "cc-by-4.0",
+      "official_url": "https://zenodo.org/records/24226319",
+      "api_url": "https://zenodo.org/api/records/24226319",
+      "publication_date": "2026-11-14"
+    }
+  },
+  "files": [
+    {
+      "id": "DS-04a",
+      "name": "HotPig Metadata & Time-Series Behaviour Data (series.zip)",
+      "source_url": "https://zenodo.org/api/records/17090997/files/series.zip/content",
+      "local_path": "datasets/raw/health/hotpig_series.zip",
+      "size_bytes": 2603605,
+      "size_mb": 2.483,
+      "sha256": "1ba5125167224b969281509b88ef7b3cba121114aeb0532f3903894c796df7e8",
+      "downloaded_at_utc": "2026-12-24T14:18:30.394894+00:00",
+      "reused_existing": false
+    },
+    {
+      "id": "DS-04b",
+      "name": "HotPig Metadata Text",
+      "source_url": "https://zenodo.org/api/records/17090997/files/metadata.txt/content",
+      "local_path": "datasets/sources/health/hotpig_metadata.txt",
+      "size_bytes": 1137,
+      "size_mb": 0.0011,
+      "sha256": "bed4dc14ad201d2cdc8f0ae3fc2c284d61f5abc6175beb97b9e103cf90c2071f",
+      "downloaded_at_utc": "2026-12-24T14:18:30.394894+00:00",
+      "reused_existing": true
+    },
+    {
+      "id": "DS-04c",
+      "name": "HotPig Video Excerpt (excerpt.mp4, ~78 MB)",
+      "source_url": "https://zenodo.org/api/records/17090997/files/excerpt.mp4/content",
+      "local_path": "datasets/raw/health/hotpig_excerpt.mp4",
+      "size_bytes": 82171276,
+      "size_mb": 78.3646,
+      "sha256": "657e4003a94dbb61d4ecc1537ac5ea43f57a3db6d8d5a65de98eae8c57c90e36",
+      "downloaded_at_utc": "2026-12-24T14:18:30.394894+00:00",
+      "reused_existing": false
+    },
+    {
+      "id": "DS-05a",
+      "name": "UFMG Pig Behavior README (Zenodo 24226319)",
+      "source_url": "https://zenodo.org/api/records/24226319/files/README.md/content",
+      "local_path": "datasets/sources/pig_behavior/ufmg_README.md",
+      "size_bytes": 2206,
+      "size_mb": 0.0021,
+      "sha256": "6fd1efdc9408d3dee51e0a9cc9ceceadadcf09b79519972422129ef112e3ff86",
+      "downloaded_at_utc": "2026-12-24T14:18:30.394894+00:00",
+      "reused_existing": true
+    },
+    {
+      "id": "DS-05b",
+      "name": "UFMG Pig Behavior Manifest CSV (Zenodo 24226319)",
+      "source_url": "https://zenodo.org/api/records/24226319/files/manifest.csv/content",
+      "local_path": "datasets/sources/pig_behavior/ufmg_manifest.csv",
+      "size_bytes": 52665,
+      "size_mb": 0.0502,
+      "sha256": "4615e25fae877a1ce969c7d5682d039b3a20fcd0951315f99305b990160fbd60",
+      "downloaded_at_utc": "2026-12-24T14:18:30.394894+00:00",
+      "reused_existing": true
+    },
+    {
+      "id": "DS-05c",
+      "name": "UFMG Pig Behavior SHA256SUMS (Zenodo 24226319)",
+      "source_url": "https://zenodo.org/api/records/24226319/files/SHA256SUMS.txt/content",
+      "local_path": "datasets/sources/pig_behavior/ufmg_SHA256SUMS.txt",
+      "size_bytes": 38147,
+      "size_mb": 0.0364,
+      "sha256": "f5b4898a99e8d9f7b5536af25e8eee3ef665604209a532a45383f8d58fc2219d",
+      "downloaded_at_utc": "2026-12-24T14:18:30.394894+00:00",
+      "reused_existing": true
+    },
+    {
+      "id": "DS-05d",
+      "name": "UFMG Pig Behavior Metadata (Zenodo 24226319)",
+      "source_url": "https://zenodo.org/api/records/24226319/files/metadata.zip/content",
+      "local_path": "datasets/raw/pig_behavior/ufmg_metadata.zip",
+      "size_bytes": 511,
+      "size_mb": 0.0005,
+      "sha256": "89c4b90e6e806dec6f333a5c699c7dd6cd173c57af3d3e131729d2d9c476c8ee",
+      "downloaded_at_utc": "2026-12-24T14:18:30.394894+00:00",
+      "reused_existing": false
+    },
+    {
+      "id": "DS-05e",
+      "name": "UFMG Pig Behavior Consolidated Annotations (Zenodo 24226319, 32.6 MB)",
+      "source_url": "https://zenodo.org/api/records/24226319/files/annotations.zip/content",
+      "local_path": "datasets/raw/pig_behavior/ufmg_annotations.zip",
+      "size_bytes": 34211713,
+      "size_mb": 32.6268,
+      "sha256": "1acfd51eee60bc2c9269ebc573dca7def3e409e6690c203da6d62a68cb0ee794",
+      "downloaded_at_utc": "2026-12-24T14:18:30.394894+00:00",
+      "reused_existing": false
+    },
+    {
+      "id": "DS-05f",
+      "name": "UFMG Pig Behavior 414 Video Clips (Zenodo 24226319, 162.2 MB)",
+      "source_url": "https://zenodo.org/api/records/24226319/files/clips.zip/content",
+      "local_path": "datasets/raw/pig_behavior/ufmg_clips.zip",
+      "size_bytes": 170105184,
+      "size_mb": 162.2249,
+      "sha256": "676017f1a3213fa00bd5c72ed3fcbbc0e77bfe33733ffc809c5d9a23133d13b4",
+      "downloaded_at_utc": "2026-12-24T14:18:30.394894+00:00",
+      "reused_existing": false
+    }
+  ],
+  "preprocessing_summary": {
+    "ufmg_total_clips": 414,
+    "ufmg_sha256_mismatches": 0,
+    "ufmg_extracted_keyframes": 1242,
+    "hotpig_video_frames": 360,
+    "hotpig_tabular_splits": null,
+    "sk_farm_breeding_rows": 0
+  }
+}
