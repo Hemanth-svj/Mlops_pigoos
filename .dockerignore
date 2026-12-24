@@ -1,0 +1,46 @@
+# Version control & local envs
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+
+# Frontend build / node caches
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# Databases, logs, uploads, raw datasets & MLflow runtime state
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+logs/
+uploads/images/*
+uploads/videos/*
+uploads/processed/*
+uploads/reports/*
+datasets/raw/
+datasets/processed/
+datasets/splits/
+artifacts/mlflow.db*
+artifacts/mlruns/
+artifacts/mlartifacts/
+mlruns/
+mlartifacts/
+
+# Trained weights are mounted read-only at runtime via docker-compose.yml
+ai_engine/artifacts/*.joblib
+computer_vision/weights/*.joblib
+
+# Documentation & scratch
+docs/
+documentation/
+*.pdf
+*.docx
+*.ipynb

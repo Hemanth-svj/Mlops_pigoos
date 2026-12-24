@@ -1,0 +1,129 @@
+{
+  "uid": "pigfarm-mlops-overview",
+  "title": "PigFarm AI — MLOps Observability Dashboard",
+  "tags": ["pigfarm", "mlops", "prometheus"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Total HTTP Requests",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [{ "expr": "sum(pigfarm_http_requests_total)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "short" } }
+    },
+    {
+      "id": 2,
+      "title": "Successful vs Failed HTTP Requests",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [
+        { "expr": "sum(rate(pigfarm_http_requests_success_total[5m]))", "legendFormat": "Success / s", "refId": "A" },
+        { "expr": "sum(rate(pigfarm_http_requests_failed_total[5m]))", "legendFormat": "Failed / s", "refId": "B" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps" } }
+    },
+    {
+      "id": 3,
+      "title": "Requests In Progress",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [{ "expr": "pigfarm_http_requests_in_progress", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "short" } }
+    },
+    {
+      "id": 4,
+      "title": "HTTP Request Latency (P95)",
+      "type": "timeseries",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(pigfarm_http_request_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "P95 Latency",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "id": 5,
+      "title": "Model Availability Status",
+      "type": "table",
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [{ "expr": "pigfarm_model_availability", "format": "table", "instant": true, "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "short" } }
+    },
+    {
+      "id": 6,
+      "title": "Model Inference Requests",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [
+        {
+          "expr": "sum by (model_name, outcome) (pigfarm_model_inference_requests_total)",
+          "legendFormat": "{{model_name}} ({{outcome}})",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" } }
+    },
+    {
+      "id": 7,
+      "title": "Model Inference Latency (P95)",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, model_name) (rate(pigfarm_model_inference_duration_seconds_bucket[5m])))",
+          "legendFormat": "{{model_name}} P95",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "id": 8,
+      "title": "Model Inference Errors",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [
+        {
+          "expr": "sum by (model_name, error_type) (pigfarm_model_inference_errors_total)",
+          "legendFormat": "{{model_name}} ({{error_type}})",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" } }
+    },
+    {
+      "id": 9,
+      "title": "Backend CPU Usage (%)",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 20 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [{ "expr": "pigfarm_process_cpu_percent", "legendFormat": "CPU %", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "percent" } }
+    },
+    {
+      "id": 10,
+      "title": "Backend Memory RSS (MB)",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 20 },
+      "datasource": { "type": "prometheus", "uid": "pigfarm-prometheus" },
+      "targets": [{ "expr": "pigfarm_process_memory_rss_mb", "legendFormat": "RSS MB", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "decmbytes" } }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pigfarm-backend
+    restart: unless-stopped
+    environment:
+      APP_NAME: ${APP_NAME:-Digital Farm Management Portal (SK Swine & Biosecurity)}
+      APP_ENV: ${APP_ENV:-production}
+      API_V1_PREFIX: /api/v1
+      DEBUG: "false"
+      SECRET_KEY: ${SECRET_KEY:-CHANGE_ME_SET_IN_LOCAL_ENV_FILE}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      DATABASE_URL: sqlite:////app/database_data/farm_portal.db
+      BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-http://127.0.0.1:8080,http://localhost:8080,http://127.0.0.1:5173}
+      UPLOAD_DIR: /app/uploads
+      MAX_IMAGE_SIZE_MB: ${MAX_IMAGE_SIZE_MB:-10}
+      MAX_VIDEO_SIZE_MB: ${MAX_VIDEO_SIZE_MB:-50}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-20}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - pigfarm_db_data:/app/database_data
+      - pigfarm_logs:/app/logs
+      - pigfarm_uploads:/app/uploads
+      # Read-only mounts preserve existing trained model artifacts & SHA-256 manifest
+      - ./ai_engine/artifacts:/app/ai_engine/artifacts:ro
+      - ./computer_vision/weights:/app/computer_vision/weights:ro
+      - ./artifacts/model_manifest.json:/app/artifacts/model_manifest.json:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/v1/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+    networks:
+      - pigfarm-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: pigfarm-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - pigfarm-net
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.19.0
+    container_name: pigfarm-mlflow
+    restart: unless-stopped
+    working_dir: /mlflow
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:////mlflow/artifacts/mlflow.db
+      --default-artifact-root file:///mlflow/artifacts/mlartifacts
+      --host 0.0.0.0
+      --port 5000
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      # Preserves existing Phase 2 MLflow SQLite DB and logged artifacts directly
+      - ./artifacts:/mlflow/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 25s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - pigfarm-net
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: pigfarm-prometheus
+    restart: unless-stopped
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=15d"
+      - "--web.enable-lifecycle"
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/healthy"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - pigfarm-net
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: pigfarm-grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-CHANGE_ME_GRAFANA_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: http://127.0.0.1:3001
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - pigfarm-net
+
+networks:
+  pigfarm-net:
+    driver: bridge
+
+volumes:
+  pigfarm_db_data:
+  pigfarm_logs:
+  pigfarm_uploads:
+  prometheus_data:
+  grafana_data:
