@@ -1,0 +1,20 @@
+Files description
+-----------------
+
+- “frames.zip” is the archive of a repository containing the training set (images in jpeg format, and their associated text files containing manual annotations in the YOLO format)
+
+- “weights.pt” is the resulting trained YOLO model used to produce the dataset
+
+- “demo.mp4” is a sample video with a prediction overlay (mp4v codec)
+
+- “series.zip” contains the 24 individual pigs’ time series, sampled on a 1 min rate, .CSV format, with the following columns from left to right:
+    • date-time index (day first format)
+    • period: "day" or "night"
+    • conditions: "TN" (thermo-neutrality) or "HS" (heat stress)
+    • feed: amount of food consumption (grams)
+    • unknown, standing, seating, lying and eating columns: number of frames (sum to 150)
+    • drinking, cuddling and curious columns: number of frames (sum between 0 and 150)
+    • idle, drink, eat and mate columns: derived indicators value (0 or 1)
+    • state: corresponding activity label (“unknown”, “idle”, “active”, “eating”, “mating” or “drinking”)
+
+

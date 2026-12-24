@@ -1,0 +1,220 @@
+{
+  "seed": 42,
+  "ufmg_24226319": {
+    "total_clips": 414,
+    "missing_clips": 0,
+    "unreadable_clips": 0,
+    "sha256_mismatches": 0,
+    "size_mismatches": 0,
+    "resolutions": {
+      "640x480": 414
+    },
+    "fps_values": {
+      "5.0": 414
+    },
+    "frame_counts_per_clip": {
+      "15": 413,
+      "17": 1
+    },
+    "total_mot_annotations": 77700,
+    "unique_clip_track_sequences": 5180,
+    "behavior_instance_counts": {
+      "sleeping": 9810,
+      "lying awake": 9600,
+      "walking": 13275,
+      "eating": 19020,
+      "drinking": 3780,
+      "exploring": 18165,
+      "running": 4050
+    },
+    "bbox_oob_clamped": 0,
+    "invalid_bboxes": 0,
+    "missing_behavior_labels": 0,
+    "extracted_keyframes_total": 1242,
+    "split_clip_counts": {
+      "train": 315,
+      "test": 48,
+      "validation": 51
+    },
+    "split_keyframe_counts": {
+      "train": 945,
+      "test": 144,
+      "validation": 153
+    },
+    "split_keyframe_bbox_counts": {
+      "train": 11967,
+      "test": 1557,
+      "validation": 2016
+    },
+    "leakage_verified_sessions": {
+      "train": [
+        "v12",
+        "v14"
+      ],
+      "validation": [
+        "v16",
+        "v152"
+      ],
+      "test": [
+        "v15",
+        "v17"
+      ]
+    }
+  },
+  "hotpig_video": {
+    "video_id": "hotpig_excerpt.mp4",
+    "orig_resolution": "1920x1080",
+    "processed_resolution": "960x540",
+    "fps": 10.0,
+    "total_frames": 3600,
+    "duration_sec": 360.0,
+    "sampling_rate_fps": 1.0,
+    "extracted_frames": 360,
+    "split_counts": {
+      "train": 240,
+      "validation": 60,
+      "test": 60
+    }
+  },
+  "hotpig_tabular": {
+    "total_pig_files": 24,
+    "total_rows": 552960,
+    "rows_with_missing_values": 2142,
+    "missing_by_column": {
+      "pig_id": 0,
+      "timestamp": 0,
+      "period": 0,
+      "conditions": 2142,
+      "feed": 2142,
+      "unknown": 2142,
+      "standing": 2142,
+      "seating": 2142,
+      "lying": 2142,
+      "eating": 2142,
+      "drinking": 2142,
+      "cuddling": 2142,
+      "curious": 2142,
+      "idle": 0,
+      "drink": 0,
+      "eat": 0,
+      "mate": 0,
+      "state": 0
+    },
+    "state_counts": {
+      "idle": 411708,
+      "active": 73462,
+      "drinking": 46260,
+      "curious": 4918,
+      "cuddling": 3685,
+      "unknown": 12927
+    },
+    "condition_counts": {
+      "TN": 239778,
+      "HS": 241920,
+      "TU": 34560,
+      "TD": 34560
+    },
+    "split_row_counts": {
+      "train": 368640,
+      "validation": 92160,
+      "test": 92160
+    },
+    "split_pigs": {
+      "train": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "validation": [
+        "P17",
+        "P18",
+        "P19",
+        "P20"
+      ],
+      "test": [
+        "P21",
+        "P22",
+        "P23",
+        "P24"
+      ]
+    }
+  },
+  "pigrgb_weight": {
+    "total_rgb_images": 30,
+    "total_mask_images": 10,
+    "corrupt_images": 0,
+    "duplicate_md5_groups": 0,
+    "resolutions": {
+      "960x540x3": 30
+    },
+    "distinct_weight_buckets_kg": [
+      33.1,
+      73.36,
+      86.7
+    ],
+    "split_counts": {
+      "train": 10,
+      "test": 10,
+      "validation": 10
+    }
+  },
+  "ediip_and_hzau": {
+    "ediip_label_files": 1006,
+    "ediip_bbox_annotations": 2126,
+    "ediip_invalid_bbox_coords": 0,
+    "ediip_classes": {
+      "head touch": 147,
+      "softwood beam": 194,
+      "body touch": 492,
+      "biting": 212,
+      "plastic toy": 734,
+      "snout touch": 230,
+      "jute bag": 117
+    },
+    "ediip_images_present": 0,
+    "hzau_media_files_present": 0,
+    "hzau_access_status": "author_approval_required (wanghaiyan@mail.hzau.edu.cn)"
+  },
+  "sk_swine_farm_db": {
+    "database_found": true,
+    "database_path": "database/farm_portal.db",
+    "table_row_counts": {
+      "breed_master": 0,
+      "farm_locations": 0,
+      "pig_master": 0,
+      "breeding_records": 0,
+      "farrowing_records": 0,
+      "vaccination_records": 0,
+      "health_treatment_records": 0,
+      "purchase_records": 0,
+      "biosecurity_events": 0,
+      "pig_weight_logs": 0,
+      "animal_movements": 0,
+      "cleaning_tasks": 0
+    },
+    "configured_breeds": [],
+    "breeding_ml_ready": false,
+    "minimum_recommended_rows_for_xgboost": 200,
+    "minimum_recommended_rows_for_lstm": 500,
+    "pii_exported": false
+  },
+  "storage_mb": {
+    "raw_total": 667.3408,
+    "sources_total": 0.0999,
+    "processed_total": 62.9469,
+    "splits_total": 207.289
+  }
+}
