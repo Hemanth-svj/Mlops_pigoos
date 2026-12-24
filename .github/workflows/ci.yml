@@ -58,8 +58,8 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip install --no-cache-dir -r backend/requirements.txt
-          pip install --no-cache-dir "mlflow>=2.18.0,<4.0.0" "requests>=2.31.0,<3.0.0"
+          pip install -r backend/requirements.txt
+          pip install "mlflow>=2.18.0,<4.0.0" "requests>=2.31.0,<3.0.0"
 
       - name: Run Alembic database migrations
         run: alembic upgrade head
