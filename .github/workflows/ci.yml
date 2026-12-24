@@ -1,0 +1,144 @@
+name: PigFarm AI MLOps CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-secrets:
+    name: Lint & Secret Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ruff
+        run: pip install --no-cache-dir "ruff>=0.6.0,<1.0.0"
+
+      - name: Run Ruff lint on MLOps modules
+        run: ruff check mlops
+
+      - name: Run Ruff lint on backend (advisory for pre-existing code)
+        continue-on-error: true
+        run: ruff check backend/app
+
+      - name: Run repository secret hygiene scan
+        run: python -m mlops.scripts.verify_secrets
+
+  tests-ci:
+    name: Automated Tests (CI Self-Contained Suite)
+    runs-on: ubuntu-latest
+    needs: lint-and-secrets
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install system libs for OpenCV
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libglib2.0-0 libgl1 libgomp1
+
+      - name: Install Python dependencies
+        run: |
+          pip install --no-cache-dir -r backend/requirements.txt
+          pip install --no-cache-dir "mlflow>=2.18.0,<4.0.0" "requests>=2.31.0,<3.0.0"
+
+      - name: Run Alembic database migrations
+        run: alembic upgrade head
+
+      - name: Run self-contained pytest suite (no external Zenodo datasets or .joblib weights required)
+        run: |
+          pytest -v --junitxml=ci-pytest-results.xml \
+            tests/backend/test_health_api.py \
+            tests/backend/test_stage2_apis.py \
+            tests/backend/test_stage3_dashboard.py \
+            tests/backend/test_stage4_pig_breed.py \
+            tests/backend/test_stage5_breeding_farrowing.py \
+            tests/backend/test_stage6_vaccination_health.py \
+            tests/backend/test_stage7_purchases.py \
+            tests/backend/test_stage8_biosecurity.py \
+            tests/backend/test_stage9_reports.py \
+            tests/backend/test_stage11_chatbot.py \
+            tests/backend/test_stage12_ml_predictions.py::test_reproductive_xgb_training_evaluation_and_saved_artifact_loading \
+            tests/database/test_models_and_constraints.py \
+            tests/datasets/test_stage10_datasets.py::test_dataset_manifest_is_valid_and_complete \
+            tests/mlops/test_phase2_mlops.py \
+            tests/mlops/test_phase3_observability.py \
+            -k "not test_registered_production_models_metadata_and_checksums and not test_production_model_availability_and_resources and not test_phase2_dataset_manifest_valid"
+
+      - name: Upload pytest JUnit XML artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-pytest-results
+          path: ci-pytest-results.xml
+
+      - name: Note excluded local-data tests
+        if: always()
+        run: |
+          echo "Note: Tests requiring gitignored Zenodo datasets (HotPig, UFMG, PIGRGB-Weight) and locally trained .joblib weights are NOT run in CI on fresh checkout; they are executed locally after Phase 2 setup."
+
+  docker-and-monitoring:
+    name: Docker Build, Smoke Test & Monitoring Validation
+    runs-on: ubuntu-latest
+    needs: lint-and-secrets
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml syntax
+        run: docker compose config --quiet
+
+      - name: Set up Python 3.12 for monitoring config validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Prometheus config & Grafana dashboard JSON
+        run: |
+          pip install --no-cache-dir "pyyaml>=6.0,<7.0"
+          python -c "import json, yaml; yaml.safe_load(open('monitoring/prometheus/prometheus.yml', encoding='utf-8')); d = json.load(open('monitoring/grafana/dashboards/pigfarm_mlops_dashboard.json', encoding='utf-8')); print('Grafana panels:', len(d['panels']))"
+
+      - name: Build backend Docker image
+        run: docker build -t pigfarm-backend:ci -f Dockerfile .
+
+      - name: Build frontend Docker image (Node 20 -> Nginx)
+        run: docker build -t pigfarm-frontend:ci -f frontend/Dockerfile .
+
+      - name: Smoke test backend container (/api/v1/health, /health/database, /metrics)
+        run: |
+          trap 'docker rm -f pigfarm-ci-backend >/dev/null 2>&1 || true' EXIT
+          docker run -d --name pigfarm-ci-backend \
+            -p 127.0.0.1:8000:8000 \
+            -e SECRET_KEY=ci-smoke-test-only-not-for-production \
+            -e DATABASE_URL=sqlite:////app/database_data/farm_portal.db \
+            pigfarm-backend:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/api/v1/health; then
+              echo ""
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8000/api/v1/health/database
+          echo ""
+          curl -fsS http://127.0.0.1:8000/metrics | grep -E "^pigfarm_(http_requests_total|process_memory_rss_mb)"
+          docker logs pigfarm-ci-backend --tail 25
